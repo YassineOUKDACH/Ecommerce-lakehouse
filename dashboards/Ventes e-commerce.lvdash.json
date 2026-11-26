@@ -1,0 +1,512 @@
+{
+  "datasets": [
+    {
+      "name": "3558b543",
+      "displayName": "ventes_jour",
+      "queryLines": [
+        "SELECT * FROM workspace.ecommerce.gold_daily_sales"
+      ]
+    },
+    {
+      "name": "b2f13626",
+      "displayName": "ventes_categorie",
+      "queryLines": [
+        "SELECT * FROM workspace.ecommerce.gold_sales_by_category"
+      ]
+    },
+    {
+      "name": "1f46fd05",
+      "displayName": "ventes_ville",
+      "queryLines": [
+        "SELECT * FROM workspace.ecommerce.gold_sales_by_city"
+      ]
+    },
+    {
+      "name": "1e226634",
+      "displayName": "kpi",
+      "queryLines": [
+        "SELECT\r\n",
+        "  SUM(nb_commandes)                                    AS nb_commandes,\r\n",
+        "  ROUND(SUM(chiffre_affaires), 2)                      AS chiffre_affaires,\r\n",
+        "  ROUND(SUM(chiffre_affaires) / SUM(nb_commandes), 2)  AS panier_moyen\r\n",
+        "FROM workspace.ecommerce.gold_daily_sales"
+      ]
+    },
+    {
+      "name": "051fcda7",
+      "displayName": "segments",
+      "queryLines": [
+        "SELECT\r\n",
+        "  segment_nom,\r\n",
+        "  COUNT(*)                       AS nb_clients,\r\n",
+        "  ROUND(AVG(total_depense), 2)   AS depense_moyenne,\r\n",
+        "  ROUND(AVG(panier_moyen), 2)    AS panier_moyen,\r\n",
+        "  ROUND(SUM(total_depense), 2)   AS depense_totale\r\n",
+        "FROM workspace.ecommerce.gold_customer_segments\r\n",
+        "GROUP BY segment_nom\r\n",
+        "ORDER BY depense_totale DESC"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "f3acadbc",
+      "displayName": "Vue d'ensemble",
+      "layout": [
+        {
+          "widget": {
+            "name": "chiffre-d-affaires",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1e226634",
+                  "fields": [
+                    {
+                      "name": "sum(chiffre_affaires)",
+                      "expression": "SUM(`chiffre_affaires`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Chiffre d'affaires",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(chiffre_affaires)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "f90db970",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1e226634",
+                  "fields": [
+                    {
+                      "name": "sum(nb_commandes)",
+                      "expression": "SUM(`nb_commandes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Chiffre d'affaires",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(nb_commandes)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "0b02b66f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1e226634",
+                  "fields": [
+                    {
+                      "name": "sum(panier_moyen)",
+                      "expression": "SUM(`panier_moyen`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Chiffre d'affaires",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(panier_moyen)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "chiffre-d-affaires-par-jour",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3558b543",
+                  "fields": [
+                    {
+                      "name": "order_date",
+                      "expression": "`order_date`"
+                    },
+                    {
+                      "name": "sum(chiffre_affaires)",
+                      "expression": "SUM(`chiffre_affaires`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\">Chiffre d'affaires par jour</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  }
+                ]
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "order_date",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(chiffre_affaires)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "ca-par-ville",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1f46fd05",
+                  "fields": [
+                    {
+                      "name": "city",
+                      "expression": "`city`"
+                    },
+                    {
+                      "name": "sum(chiffre_affaires)",
+                      "expression": "SUM(`chiffre_affaires`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 14px;\">CA par ville</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "city",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(chiffre_affaires)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 4,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "d562d629",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b2f13626",
+                  "fields": [
+                    {
+                      "name": "product_name",
+                      "expression": "`product_name`"
+                    },
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "articles_vendus",
+                      "expression": "`articles_vendus`"
+                    },
+                    {
+                      "name": "chiffre_affaires",
+                      "expression": "`chiffre_affaires`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "product_name"
+                  },
+                  {
+                    "fieldName": "category"
+                  },
+                  {
+                    "fieldName": "articles_vendus"
+                  },
+                  {
+                    "fieldName": "chiffre_affaires"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "repartition-clients-par-segment",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "051fcda7",
+                  "fields": [
+                    {
+                      "name": "sum(nb_clients)",
+                      "expression": "SUM(`nb_clients`)"
+                    },
+                    {
+                      "name": "segment_nom",
+                      "expression": "`segment_nom`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Répartition des clients par segment",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(nb_clients)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "segment_nom",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "65322c9e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "051fcda7",
+                  "fields": [
+                    {
+                      "name": "segment_nom",
+                      "expression": "`segment_nom`"
+                    },
+                    {
+                      "name": "sum(depense_moyenne)",
+                      "expression": "SUM(`depense_moyenne`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 8
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "segment_nom",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(depense_moyenne)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 4,
+            "width": 3,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
